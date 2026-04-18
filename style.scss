@@ -1,0 +1,88 @@
+@use "sass:color";
+
+$primary-color: #00d2ff;
+$text-light: #ffffff;
+$bg-image: 'img/image.png';
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-section {
+  @include flex-center;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+    url($bg-image) no-repeat center center;
+  background-size: cover;
+
+  .content {
+    z-index: 2;
+    max-width: 900px;
+    padding: 0 20px;
+  }
+  .sub-heading {
+    font-size: 15px;
+    letter-spacing: 7px;
+    color: $primary-color;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+
+  .name {
+    font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+    font-size: 5rem;
+    color: $text-light;
+    margin: 0;
+    position: relative;
+    padding-bottom: 25px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: $primary-color;
+    }
+  }
+
+  .description {
+    // Đơn vị px
+    font-size: 18px;
+    color: color.adjust($text-light, $alpha: -0.3); 
+    margin: 35px auto;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  .btn-cv {
+    display: inline-block;
+    padding: 18px 45px;
+    border: 2px solid $primary-color;
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+
+    &:hover {
+      background-color: $primary-color;
+      color: #000;
+      box-shadow: 0 10px 25px color.adjust($primary-color, $alpha: -0.6);
+      transform: translateY(-5px);
+    }
+  }
+}
